@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qingdao-guide-v3';
+const CACHE_NAME = 'qingdao-guide-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -36,7 +36,9 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
+  if (url.pathname.endsWith('.apk')) return;
   if (url.origin !== location.origin) {
     // Network-first for live weather & hotel APIs
     event.respondWith(
