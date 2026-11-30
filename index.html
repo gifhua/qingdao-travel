@@ -1744,10 +1744,11 @@ button { font-family: inherit; }
                 <div class="modal-detail-item"><strong data-i18n="pwa_and_t">🤖 Android 安装包 (.apk) / 桌面版</strong><span data-i18n="pwa_and_d">安卓手机可直接点击下方「下载安卓 App (.apk)」安装原生打包版；或在 Chrome / Edge 中点击「立即触发系统安装」添加到桌面。</span></div>
             </div>
             <div class="modal-actions">
-                <button type="button" class="btn btn-sm btn-primary" id="downloadApkBtn"><i class="fab fa-android"></i> <span data-i18n="pwa_btn_apk">下载安卓 App (.apk)</span></button>
+                <a class="btn btn-sm btn-primary" id="downloadApkBtn" href="downloads/qingdao-guide.apk" download="qingdao-guide.apk"><i class="fab fa-android"></i> <span data-i18n="pwa_btn_apk">下载安卓 App (.apk)</span></a>
                 <button type="button" class="btn btn-sm btn-ocean" id="triggerNativeInstallBtn"><i class="fas fa-download"></i> <span data-i18n="pwa_btn_now">立即触发系统安装</span></button>
                 <button type="button" class="btn btn-sm btn-soft" id="downloadOfflineHtmlBtn"><i class="fas fa-file-arrow-down"></i> <span data-i18n="pwa_btn_offline">下载离线随身攻略 (.html)</span></button>
-                <button type="button" class="btn btn-sm btn-soft" id="copyAppUrlBtn"><i class="fas fa-link"></i> <span data-i18n="pwa_btn_copy">复制链接</span></button>
+                <button type="button" class="btn btn-sm btn-soft" id="copyApkUrlBtn"><i class="fas fa-copy"></i> <span data-i18n="pwa_btn_copy_apk">复制 APK 直链</span></button>
+                <button type="button" class="btn btn-sm btn-soft" id="copyAppUrlBtn"><i class="fas fa-link"></i> <span data-i18n="pwa_btn_copy">复制网页链接</span></button>
             </div>
         </div>
     </div>
@@ -1879,7 +1880,8 @@ const UI_TEXT = {
         pwa_btn_apk: '下载安卓 App (.apk)',
         pwa_btn_now: '立即触发系统安装',
         pwa_btn_offline: '下载离线随身攻略 (.html)',
-        pwa_btn_copy: '复制链接',
+        pwa_btn_copy_apk: '复制 APK 直链',
+        pwa_btn_copy: '复制网页链接',
         pwa_btn_close: '我知道了',
         footer_apk_link: '下载安卓 App (.apk)',
         season_badge: '🗓️ 最佳时节',
@@ -2024,7 +2026,8 @@ const UI_TEXT = {
         pwa_btn_apk: 'Download Android App (.apk)',
         pwa_btn_now: 'Install Now',
         pwa_btn_offline: 'Download Offline Guide (.html)',
-        pwa_btn_copy: 'Copy Link',
+        pwa_btn_copy_apk: 'Copy APK Link',
+        pwa_btn_copy: 'Copy Page Link',
         pwa_btn_close: 'Got It',
         footer_apk_link: 'Download Android App (.apk)',
         season_badge: '🗓️ Best Time',
@@ -3627,23 +3630,44 @@ if (footerApkLink) {
     });
 }
 document.getElementById('installModalClose').addEventListener('click', closeInstallModal);
-document.getElementById('downloadApkBtn').addEventListener('click', async () => {
-    const ok = await checkApkAvailability();
+document.getElementById('downloadApkBtn').addEventListener('click', (e) => {
     const isZh = currentLang === 'zh';
-    if (ok) {
-        const a = document.createElement('a');
-        a.href = APK_DOWNLOAD_PATH;
-        a.download = 'qingdao-guide.apk';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        showToast(isZh ? '🤖 正在下载 qingdao-guide.apk 安装包...' : '🤖 Downloading qingdao-guide.apk...');
-    } else {
+    const ua = navigator.userAgent || '';
+    const isInApp = /MicroMessenger|QQ\/|Weibo|Toutiao|Douban/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+    if (apkAvailableState === 'missing') {
+        e.preventDefault();
         showToast(isZh
             ? '🛠️ 推送到 GitHub 后将自动编译生成 .apk，当前可先下载离线攻略 (.html)！'
             : '🛠️ Push to GitHub to auto-build the .apk, or download the offline HTML guide now!');
+        return;
     }
+    if (isInApp) {
+        e.preventDefault();
+        showToast(isZh
+            ? '⚠️ 微信/QQ 内置浏览器会拦截下载！请点右上角「···」→「在默认浏览器打开」后再下载 .apk。'
+            : '⚠️ WeChat/QQ blocks APK downloads! Tap "···" → "Open in Browser" first.');
+        return;
+    }
+    if (isIOS) {
+        e.preventDefault();
+        showToast(isZh
+            ? '🍎 苹果 iPhone 无法运行安卓 .apk！请点 Safari 底部「分享」→「添加到主屏幕」安装使用。'
+            : '🍎 iPhone cannot install Android .apk files. Use Safari Share → "Add to Home Screen" instead!');
+        return;
+    }
+    // Synchronous native <a href="..." download> proceeds directly in the same user gesture!
+    showToast(isZh ? '🤖 正在开始下载 qingdao-guide.apk（约 15.9 MB）...' : '🤖 Starting download of qingdao-guide.apk (~15.9 MB)...');
 });
+const copyApkBtn = document.getElementById('copyApkUrlBtn');
+if (copyApkBtn) {
+    copyApkBtn.addEventListener('click', () => {
+        const fullApkUrl = new URL(APK_DOWNLOAD_PATH, window.location.href).href;
+        if (navigator.clipboard) navigator.clipboard.writeText(fullApkUrl).catch(() => {});
+        showToast((currentLang === 'zh' ? '📋 已复制 APK 直链，可粘贴到手机浏览器下载：' : '📋 Copied APK URL: ') + fullApkUrl);
+    });
+}
 document.getElementById('downloadOfflineHtmlBtn').addEventListener('click', downloadOfflineHandbook);
 document.getElementById('copyAppUrlBtn').addEventListener('click', () => {
     if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).catch(() => {});

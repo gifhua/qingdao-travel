@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qingdao-guide-v4';
+const CACHE_NAME = 'qingdao-guide-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -46,7 +46,20 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
-  // Cache-first with background refresh for local app shell & images
+  // Network-first for HTML documents so mobile users always get latest updates
+  if (event.request.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html')) {
+    event.respondWith(
+      fetch(event.request).then((res) => {
+        if (res && res.status === 200) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return res;
+      }).catch(() => caches.match(event.request))
+    );
+    return;
+  }
+  // Cache-first with background refresh for local images and manifest
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const networkFetch = fetch(event.request).then((res) => {
