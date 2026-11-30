@@ -1,0 +1,26 @@
+{
+  "name": "青岛旅游指引 · 智慧路引",
+  "short_name": "青岛指引",
+  "description": "青岛旅游攻略小软件：包含景点详情、路线日历导入、实时气象决策、网络实时酒店搜索与趣味方言互动。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#071324",
+  "theme_color": "#0d2137",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
