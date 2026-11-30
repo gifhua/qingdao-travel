@@ -1,0 +1,16 @@
+{
+  "name": "qingdao-travel-guide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Qingdao Travel Guide static site & Capacitor Android App",
+  "scripts": {
+    "prepare:www": "node scripts/prepare-www.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

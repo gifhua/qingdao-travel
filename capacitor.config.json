@@ -1,0 +1,8 @@
+{
+  "appId": "com.qingdao.travelguide",
+  "appName": "青岛旅游指引",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

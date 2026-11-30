@@ -1654,6 +1654,7 @@ button { font-family: inherit; }
                 <li><a href="#practical" class="copy-hotline" data-copy="0532-12345" data-i18n="hotline_1">青岛旅游热线：0532-12345</a></li>
                 <li><a href="#practical" class="copy-hotline" data-copy="0532-85912000" data-i18n="hotline_2">旅游咨询投诉：0532-85912000</a></li>
                 <li><a href="#fun" data-i18n="hotline_3">行前准备清单</a></li>
+                <li><a href="#installModal" id="footerApkLink" data-i18n="footer_apk_link">下载安卓 App (.apk)</a></li>
             </ul>
         </div>
     </div>
@@ -1735,15 +1736,17 @@ button { font-family: inherit; }
                     <h3 class="modal-title" id="installModalTitle" style="margin:4px 0 0;font-size:1.35rem;" data-i18n="pwa_title">安装「青岛旅游指引」到手机</h3>
                 </div>
             </div>
-            <div class="modal-analysis-box caution" id="pwaEnvNotice" style="margin-bottom:14px;display:block;"></div>
+            <div class="modal-analysis-box caution" id="pwaEnvNotice" style="margin-bottom:10px;display:block;"></div>
+            <div class="modal-analysis-box advice" id="apkStatusNote" style="margin-bottom:14px;display:block;"></div>
             <p class="modal-desc" style="margin-bottom:14px;" data-i18n="pwa_desc">支持离线查看全部攻略图片、秒开实时手机时钟、日历闹钟导入与联网抓取青岛酒店，无需去应用商店排队！</p>
             <div class="modal-details" style="grid-template-columns:1fr;gap:10px;">
                 <div class="modal-detail-item"><strong data-i18n="pwa_ios_t">🍎 iPhone / Safari 安装步骤</strong><span data-i18n="pwa_ios_d">点击浏览器底部「分享」图标（方框带向上箭头）→ 向下滑动选择「添加到主屏幕」→ 点击右上角「添加」即可。</span></div>
-                <div class="modal-detail-item"><strong data-i18n="pwa_and_t">🤖 Android / Chrome / Edge 安装步骤</strong><span data-i18n="pwa_and_d">点击下方「立即触发系统安装」按钮，或在浏览器右上角菜单「⋮」中点击「安装应用 / 添加到桌面」。</span></div>
+                <div class="modal-detail-item"><strong data-i18n="pwa_and_t">🤖 Android 安装包 (.apk) / 桌面版</strong><span data-i18n="pwa_and_d">安卓手机可直接点击下方「下载安卓 App (.apk)」安装原生打包版；或在 Chrome / Edge 中点击「立即触发系统安装」添加到桌面。</span></div>
             </div>
             <div class="modal-actions">
+                <button type="button" class="btn btn-sm btn-primary" id="downloadApkBtn"><i class="fab fa-android"></i> <span data-i18n="pwa_btn_apk">下载安卓 App (.apk)</span></button>
                 <button type="button" class="btn btn-sm btn-ocean" id="triggerNativeInstallBtn"><i class="fas fa-download"></i> <span data-i18n="pwa_btn_now">立即触发系统安装</span></button>
-                <button type="button" class="btn btn-sm btn-primary" id="downloadOfflineHtmlBtn"><i class="fas fa-file-arrow-down"></i> <span data-i18n="pwa_btn_offline">下载离线随身攻略 (.html)</span></button>
+                <button type="button" class="btn btn-sm btn-soft" id="downloadOfflineHtmlBtn"><i class="fas fa-file-arrow-down"></i> <span data-i18n="pwa_btn_offline">下载离线随身攻略 (.html)</span></button>
                 <button type="button" class="btn btn-sm btn-soft" id="copyAppUrlBtn"><i class="fas fa-link"></i> <span data-i18n="pwa_btn_copy">复制链接</span></button>
             </div>
         </div>
@@ -1871,10 +1874,14 @@ const UI_TEXT = {
         pwa_ios_d: '点击浏览器底部「分享」图标（方框带向上箭头）→ 向下滑动选择「添加到主屏幕」→ 点击右上角「添加」即可。',
         pwa_and_t: '🤖 Android / Chrome / Edge 安装步骤',
         pwa_and_d: '点击下方「立即触发安装」按钮，或在浏览器右上角菜单「⋮」中点击「安装应用 / 添加到桌面」。',
+        pwa_and_t: '🤖 Android 安装包 (.apk) / 桌面版',
+        pwa_and_d: '安卓手机可直接点击下方「下载安卓 App (.apk)」安装原生打包版；或在 Chrome / Edge 中点击「立即触发系统安装」添加到桌面。',
+        pwa_btn_apk: '下载安卓 App (.apk)',
         pwa_btn_now: '立即触发系统安装',
         pwa_btn_offline: '下载离线随身攻略 (.html)',
         pwa_btn_copy: '复制链接',
         pwa_btn_close: '我知道了',
+        footer_apk_link: '下载安卓 App (.apk)',
         season_badge: '🗓️ 最佳时节',
         season_title: '什么时候来青岛最合适？',
         season_desc: '四季皆有不同风情，点击任意季节卡片即可直达推荐行程',
@@ -2012,10 +2019,14 @@ const UI_TEXT = {
         pwa_ios_d: 'Tap the Share icon at the bottom of Safari → scroll down and tap "Add to Home Screen" → tap "Add".',
         pwa_and_t: '🤖 Android / Chrome / Edge Steps',
         pwa_and_d: 'Tap "Install Now" below, or open the browser menu "⋮" and choose "Install app / Add to Home screen".',
+        pwa_and_t: '🤖 Android APK / Desktop Web App',
+        pwa_and_d: 'Android phones can tap "Download Android App (.apk)" below for the native APK, or tap "Install Now" in Chrome / Edge.',
+        pwa_btn_apk: 'Download Android App (.apk)',
         pwa_btn_now: 'Install Now',
         pwa_btn_offline: 'Download Offline Guide (.html)',
         pwa_btn_copy: 'Copy Link',
         pwa_btn_close: 'Got It',
+        footer_apk_link: 'Download Android App (.apk)',
         season_badge: '🗓️ Best Time',
         season_title: 'When Should You Visit Qingdao?',
         season_desc: 'Every season shines differently—click a season card to jump to its matching itinerary',
@@ -3559,13 +3570,46 @@ function downloadOfflineHandbook() {
     showToast(isZh ? '📥 已下载离线攻略文件，断网也能用手机打开查看！' : '📥 Offline HTML handbook downloaded!');
 }
 
-function openInstallModal() {
-    if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        deferredInstallPrompt.userChoice.then(() => { deferredInstallPrompt = null; }).catch(() => {});
-        return;
+const APK_DOWNLOAD_PATH = 'downloads/qingdao-guide.apk';
+let apkAvailableState = null;
+
+function renderApkStatusNote() {
+    const note = document.getElementById('apkStatusNote');
+    if (!note) return;
+    const isZh = currentLang === 'zh';
+    if (apkAvailableState === 'ready') {
+        note.className = 'modal-analysis-box advice';
+        note.innerHTML = isZh
+            ? '<strong>🤖 安卓安装包 (qingdao-guide.apk) 已就绪</strong>点击下方「下载安卓 App (.apk)」即可直接下载到安卓手机安装使用（含全部实景图与离线功能）。'
+            : '<strong>🤖 Android APK (qingdao-guide.apk) Ready</strong>Tap "Download Android App (.apk)" below to install directly on your Android device.';
+    } else if (apkAvailableState === 'missing') {
+        note.className = 'modal-analysis-box caution';
+        note.innerHTML = isZh
+            ? '<strong>🛠️ 当前为本地预览环境，.apk 需经 GitHub 云端自动编译</strong>把本仓库推送到 GitHub 后，GitHub Actions 会自动编译 <code>qingdao-guide.apk</code> 并部署到网页；届时点击下方按钮即可直接下载安装包。现在可先用「下载离线随身攻略 (.html)」或 PWA 添加桌面。'
+            : '<strong>🛠️ Local Preview — APK Is Built in the Cloud via GitHub Actions</strong>Push this repo to GitHub once to auto-build <code>qingdao-guide.apk</code> and attach it here. Meanwhile you can download the offline HTML guide below.';
+    } else {
+        note.className = 'modal-analysis-box advice';
+        note.innerHTML = isZh
+            ? '<strong>🔍 正在检测安卓安装包 (.apk) 可用状态...</strong>'
+            : '<strong>🔍 Checking Android APK package availability...</strong>';
     }
+}
+
+async function checkApkAvailability() {
+    try {
+        const res = await fetch(APK_DOWNLOAD_PATH, { method: 'HEAD', cache: 'no-store' });
+        apkAvailableState = res.ok ? 'ready' : 'missing';
+    } catch {
+        apkAvailableState = 'missing';
+    }
+    renderApkStatusNote();
+    return apkAvailableState === 'ready';
+}
+
+function openInstallModal() {
     updateInstallEnvNotice();
+    renderApkStatusNote();
+    checkApkAvailability();
     installModal.classList.add('open');
     document.body.style.overflow = 'hidden';
 }
@@ -3575,7 +3619,31 @@ function closeInstallModal() {
 }
 document.getElementById('installAppBtn').addEventListener('click', openInstallModal);
 document.getElementById('heroInstallBtn').addEventListener('click', openInstallModal);
+const footerApkLink = document.getElementById('footerApkLink');
+if (footerApkLink) {
+    footerApkLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        openInstallModal();
+    });
+}
 document.getElementById('installModalClose').addEventListener('click', closeInstallModal);
+document.getElementById('downloadApkBtn').addEventListener('click', async () => {
+    const ok = await checkApkAvailability();
+    const isZh = currentLang === 'zh';
+    if (ok) {
+        const a = document.createElement('a');
+        a.href = APK_DOWNLOAD_PATH;
+        a.download = 'qingdao-guide.apk';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast(isZh ? '🤖 正在下载 qingdao-guide.apk 安装包...' : '🤖 Downloading qingdao-guide.apk...');
+    } else {
+        showToast(isZh
+            ? '🛠️ 推送到 GitHub 后将自动编译生成 .apk，当前可先下载离线攻略 (.html)！'
+            : '🛠️ Push to GitHub to auto-build the .apk, or download the offline HTML guide now!');
+    }
+});
 document.getElementById('downloadOfflineHtmlBtn').addEventListener('click', downloadOfflineHandbook);
 document.getElementById('copyAppUrlBtn').addEventListener('click', () => {
     if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).catch(() => {});
@@ -3959,7 +4027,10 @@ function applyLanguage(lang) {
     updateBeerVisual();
     updateBudget();
     if (currentModalState) populateUniversalModal(currentModalState.kind, currentModalState.id);
-    if (installModal.classList.contains('open')) updateInstallEnvNotice();
+    if (installModal.classList.contains('open')) {
+        updateInstallEnvNotice();
+        renderApkStatusNote();
+    }
 }
 
 document.getElementById('langToggle').addEventListener('click', () => {
